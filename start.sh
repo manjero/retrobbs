@@ -1,6 +1,5 @@
-#! /bin/bash
-if [ -z "$(ls -A /data)" ]; then
-    cp -R data/* /data
-    cp config.ini.sample /data/config.ini
+#!/bin/bash
+if [ ! -f /data/config.ini ]; then
+    cp config.ini /data/config.ini
 fi
-python3 retrobbs.py -b /data/
+uv run python retrobbs.py -b /data/

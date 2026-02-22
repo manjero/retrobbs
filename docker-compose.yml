@@ -1,9 +1,10 @@
-version: "3.3"
-
 services:
 
   retrobbs:
-    image: idolpx/retrobbs:latest
+    build:
+        context: .
+        dockerfile: Dockerfile
+    image: manjero/retrobbs:latest
     container_name: retrobbs
     hostname: retrobbs
     volumes:
