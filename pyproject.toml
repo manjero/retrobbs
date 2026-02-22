@@ -1,0 +1,38 @@
+[project]
+name = "retrobbs"
+version = "0.1.0"
+description = "A retro BBS server"
+requires-python = ">=3.12"
+dependencies = [
+    "beautifulsoup4",
+    "feedparser",
+    "hitherdither @ git+https://github.com/hbldh/hitherdither",
+    "irc",
+    "jaraco.util",
+    "audioread",
+    "d64",
+    "mutagen",
+    "numpy",
+    "opencv-python",
+    "geopy",
+    "jinja2>=3.0.0",
+    "pillow>=8.0.0",
+    "python-weather>=2.0.0",
+    "requests>=2.26.0",
+    "streamlink>=5.5.0",
+    "tinydb",
+    "wikipedia",
+    "wikipedia-api<=0.6.0",
+    "crc",
+    "lhafile",
+    "scikit-image",
+    "pyradios",
+    "validators",
+    "yt-dlp",
+    "ymodem",
+    "xmltodict",
+    "hershey-fonts",
+    "openmeteo-requests",
+    "requests-cache",
+    "retry-requests",
+]
