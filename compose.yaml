@@ -1,0 +1,6 @@
+services:
+  retrobbs:
+    image: retrobbs
+    build:
+      context: .
+      dockerfile: ./Dockerfile

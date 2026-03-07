@@ -1,27 +1,36 @@
-FROM python:3.12-slim
+# For more information, please refer to https://aka.ms/vscode-docker-python
+FROM python:3-slim
 
-WORKDIR /usr/src/app
+# Keeps Python from generating .pyc files in the container
+ENV PYTHONDONTWRITEBYTECODE=1
 
-COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
+# Turns off buffering for easier container logging
+ENV PYTHONUNBUFFERED=1
 
-RUN apt-get update \
-    && apt-get install -y --no-install-recommends \
-        libsndfile1 \
-        libarchive13 \
-        ffmpeg \
-        git \
-        gcc \
-        python3-dev \
+# Install build dependencies and git
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential \
+    git \
+    ca-certificates \
     && rm -rf /var/lib/apt/lists/*
 
-COPY ./bin/archlinux/* /usr/local/bin/
-COPY pyproject.toml uv.lock* ./
+# Install uv
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
 
-RUN uv sync --frozen --no-dev
+# Create app directory and copy project files
+WORKDIR /app
+COPY . /app
 
-COPY . .
+# Sync dependencies using uv (reproducible with lock file)
+RUN uv sync --frozen --no-install-project
 
-EXPOSE 6400/tcp
-VOLUME /data
+# Install the project itself
+RUN uv pip install -e .
 
-CMD ["/bin/bash", "start.sh"]
+# Creates a non-root user with an explicit UID and adds permission to access the /app folder
+# For more info, please refer to https://aka.ms/vscode-docker-python-configure-containers
+RUN adduser -u 5678 --disabled-password --gecos "" appuser && chown -R appuser /app
+USER appuser
+
+# During debugging, this entry point will be overridden. For more information, please refer to https://aka.ms/vscode-docker-python-debug
+CMD ["uv", "run", "retrobbs.py"]

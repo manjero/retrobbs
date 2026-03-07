@@ -1,3 +1,7 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
 [project]
 name = "retrobbs"
 version = "0.1.0"
@@ -36,3 +40,12 @@ dependencies = [
     "requests-cache",
     "retry-requests",
 ]
+
+[project.scripts]
+retrobbs = "retrobbs:main"
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.uv]
+sources = { hitherdither = { git = "https://github.com/hbldh/hitherdither" } }
